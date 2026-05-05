@@ -1,0 +1,2846 @@
+{
+  "info": {
+    "_postman_id": "a115b0f1-a835-4c5e-8eb4-6f7285fe35f5",
+    "name": "Yandex 360 API",
+    "description": "Коллекция по документации:\nhttps://yandex.ru/dev/api360/doc/ru/\n\nХосты:\n  Directory/Admin/Security API: https://api360.yandex.net\n  Аудит-лог:                    https://cloud-api.yandex.net\n\nПеременные коллекции:\n  base_url = https://api360.yandex.net\n  token    = OAuth-токен\n  orgId    = ID организации (числовой)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "360-api"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://api360.yandex.net"
+    },
+    {
+      "key": "token",
+      "value": "<твой OAuth-токен>"
+    },
+    {
+      "key": "orgId",
+      "value": "<ID организации>"
+    }
+  ],
+  "item": [
+    {
+      "name": "Организации",
+      "_postman_id": "c0134193-3913-4622-b339-72ac816498bf",
+      "item": [
+        {
+          "name": "Список организаций пользователя",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org?page=1&perPage=10",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "10",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "6b7c5fd0-f1cf-49ce-984d-ee8b6ffd6500"
+        }
+      ]
+    },
+    {
+      "name": "Сотрудники",
+      "_postman_id": "20ebc0a2-dd63-442b-9137-9e7b365f5e72",
+      "item": [
+        {
+          "name": "Список сотрудников",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users?page=1&perPage=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "b46f5d19-5abc-4f51-b2b3-e3892378bf5c"
+        },
+        {
+          "name": "Добавить сотрудника",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nickname\": \"<логин>\",\n  \"departmentId\": 1,\n  \"name\": {\n    \"first\": \"<имя>\",\n    \"last\": \"<фамилия>\",\n    \"middle\": \"<отчество>\"\n  },\n  \"password\": \"<пароль>\",\n  \"passwordChangeRequired\": true,\n  \"position\": \"<должность>\",\n  \"gender\": \"male\",\n  \"birthday\": \"1990-01-01\",\n  \"contacts\": [\n    {\n      \"type\": \"email\",\n      \"value\": \"<email>\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "e967efca-7ee7-49c7-b97d-7ec66ec13841"
+        },
+        {
+          "name": "Просмотреть сотрудника",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "0b019b59-f5e4-4932-8f0d-444d5b9d035b"
+        },
+        {
+          "name": "Изменить сотрудника",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": {\n    \"first\": \"<новое имя>\",\n    \"last\": \"<новая фамилия>\"\n  },\n  \"position\": \"<новая должность>\",\n  \"departmentId\": 1,\n  \"isEnabled\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "fc2db64d-4b6e-48d2-9b24-806d019eb24c"
+        },
+        {
+          "name": "Удалить контакты сотрудника",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/contacts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}",
+                "contacts"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "ddba8341-baf7-421c-928c-51d0dbe8a204"
+        },
+        {
+          "name": "Сбросить 2FA сотрудника",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/2fa",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}",
+                "2fa"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "14f110b9-8829-4a5d-9486-afb93f0d6fd6"
+        }
+      ]
+    },
+    {
+      "name": "Подразделения",
+      "_postman_id": "96bf9e2a-8447-4a51-88fb-4dc97d513a68",
+      "item": [
+        {
+          "name": "Список подразделений",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/departments?page=1&perPage=50&orderBy=id",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "departments"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                },
+                {
+                  "key": "parentId",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "orderBy",
+                  "value": "id",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "003077fd-f97a-4d75-9cea-16c657bdebef"
+        },
+        {
+          "name": "Создать подразделение",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/departments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "departments"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название подразделения>\",\n  \"parentId\": 1,\n  \"label\": \"<почтовое имя рассылки>\",\n  \"description\": \"<описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "8f36b735-cad8-4da0-aeb0-b14045581690"
+        },
+        {
+          "name": "Просмотреть подразделение",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "departments",
+                "{departmentId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "departmentId",
+                  "value": "<departmentId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "d2ee39cb-9795-4e05-824a-5946a9e3988c"
+        },
+        {
+          "name": "Изменить подразделение",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "departments",
+                "{departmentId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "departmentId",
+                  "value": "<departmentId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<новое название>\",\n  \"description\": \"<новое описание>\",\n  \"parentId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "236b7d98-1299-452a-a911-e1146864e9d5"
+        },
+        {
+          "name": "Удалить подразделение",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "departments",
+                "{departmentId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "departmentId",
+                  "value": "<departmentId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "c59cdc55-2c8e-4335-b189-58ce8a3f5adf"
+        }
+      ]
+    },
+    {
+      "name": "Группы",
+      "_postman_id": "52e4ff36-3efe-411f-9385-e74132f0a26a",
+      "item": [
+        {
+          "name": "Список групп",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups?page=1&perPage=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "d5be802c-a103-40f8-ad75-79c8eb32d382"
+        },
+        {
+          "name": "Создать группу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название группы>\",\n  \"label\": \"<почтовое имя рассылки>\",\n  \"description\": \"<описание>\",\n  \"members\": [\n    {\n      \"type\": \"user\",\n      \"id\": \"<id сотрудника>\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "a3f67c09-8b60-4eba-b78a-df0c26b3e8d9"
+        },
+        {
+          "name": "Просмотреть группу",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "5982a784-fde7-4253-80f3-6929663488d7"
+        },
+        {
+          "name": "Изменить группу",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<новое название>\",\n  \"description\": \"<новое описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "0b8edcd6-c951-4874-aeff-64e92570ac05"
+        },
+        {
+          "name": "Удалить группу",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "05bc6ac7-f1ba-45ad-904b-6e8c7a2c5546"
+        },
+        {
+          "name": "Список участников группы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}",
+                "members"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "cfa485d9-360c-4af3-86db-9c714dc4fc0f"
+        },
+        {
+          "name": "Добавить участника в группу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}",
+                "members"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"user\",\n  \"id\": \"<id сотрудника>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "1b278e1f-99ba-4832-8e22-969b28a0dc5d"
+        },
+        {
+          "name": "Удалить участника из группы",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members/{memberId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "groups",
+                "{groupId}",
+                "members",
+                "{memberId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "groupId",
+                  "value": "<groupId>"
+                },
+                {
+                  "key": "memberId",
+                  "value": "<memberId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "107658fe-d7e1-4dac-8791-78bf9a5e09d7"
+        }
+      ]
+    },
+    {
+      "name": "Домены",
+      "_postman_id": "00fc5328-6704-4fb3-848f-42a883190a3c",
+      "item": [
+        {
+          "name": "Список доменов организации",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains?page=1&perPage=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "517a2d69-a901-4057-ae85-067ac0d96110"
+        },
+        {
+          "name": "Добавить домен",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<имя домена, например example.com>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "67fb0eb1-9951-49c4-af14-c38455b8e043"
+        },
+        {
+          "name": "Удалить домен",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "aa01123d-3fa8-4106-b3e1-cc3a83d75951"
+        },
+        {
+          "name": "Статус подключения домена",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/status",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "status"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "2918e372-3347-4176-8931-37c8e9c8fd44"
+        },
+        {
+          "name": "Включить DKIM-подпись",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/enable",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dkim",
+                "enable"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "284863da-ffdd-4883-8937-dc8425bfc2cf"
+        },
+        {
+          "name": "Отключить DKIM-подпись",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/disable",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dkim",
+                "disable"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "3b1ca56c-948c-4f8b-8dd1-a2b3351befce"
+        }
+      ]
+    },
+    {
+      "name": "DNS-записи",
+      "_postman_id": "ca052ce9-5384-4c23-b85e-5c375fe2e34e",
+      "item": [
+        {
+          "name": "Список DNS-записей домена",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dns"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "d8a8374a-1c44-47ff-91a5-84faf86f5743"
+        },
+        {
+          "name": "Добавить DNS-запись",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dns"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"MX\",\n  \"name\": \"@\",\n  \"address\": \"<адрес>\",\n  \"ttl\": 300,\n  \"priority\": 10\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "b1e5cb96-4dc5-4490-84c5-8ad7933de5e7"
+        },
+        {
+          "name": "Изменить DNS-запись",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dns",
+                "{recordId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                },
+                {
+                  "key": "recordId",
+                  "value": "<recordId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"ttl\": 600,\n  \"address\": \"<новый адрес>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "557a8aea-cb56-46c0-866c-9d2510bd49c8"
+        },
+        {
+          "name": "Удалить DNS-запись",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "domains",
+                "{domain}",
+                "dns",
+                "{recordId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "domain",
+                  "value": "<domain>"
+                },
+                {
+                  "key": "recordId",
+                  "value": "<recordId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "23bcbd1e-73ef-4a19-97c5-8061bab9f40b"
+        }
+      ]
+    },
+    {
+      "name": "Внешние контакты",
+      "_postman_id": "4f621989-e2f0-4d55-98a9-85f25604b969",
+      "item": [
+        {
+          "name": "Список внешних контактов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/contacts?page=1&perPage=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "contacts"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "1f98650e-fdbb-4ab3-9802-6dffe1473cf8"
+        },
+        {
+          "name": "Создать внешний контакт",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/contacts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "contacts"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": {\n    \"first\": \"<имя>\",\n    \"last\": \"<фамилия>\"\n  },\n  \"email\": \"<email>\",\n  \"description\": \"<описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "e6378f83-a076-40c2-aa76-7647530a41c6"
+        },
+        {
+          "name": "Просмотреть внешний контакт",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "contacts",
+                "{contactId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "contactId",
+                  "value": "<contactId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "8d3fe407-8adf-49cc-9795-11b79ea7b8d7"
+        },
+        {
+          "name": "Изменить внешний контакт",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "contacts",
+                "{contactId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "contactId",
+                  "value": "<contactId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": {\n    \"first\": \"<новое имя>\"\n  },\n  \"description\": \"<новое описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "91574050-4bee-44e1-a61f-2eedf4a5d7ee"
+        },
+        {
+          "name": "Удалить внешний контакт",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "directory",
+                "v1",
+                "org",
+                "{orgId}",
+                "contacts",
+                "{contactId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "contactId",
+                  "value": "<contactId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "0e44e708-fe15-4cc6-8372-6ed995420093"
+        }
+      ]
+    },
+    {
+      "name": "Настройки почты сотрудника",
+      "_postman_id": "13697098-cedd-4828-b4e6-f1e554a335ca",
+      "item": [
+        {
+          "name": "Список правил обработки почты",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}",
+                "mail",
+                "settings",
+                "rules"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "ac7e8669-2fe7-46b8-a284-3c8cd021b89f"
+        },
+        {
+          "name": "Создать правило (автоответ/пересылка)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}",
+                "mail",
+                "settings",
+                "rules"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название правила>\",\n  \"enabled\": true,\n  \"conditions\": [\n    {\n      \"field\": \"from\",\n      \"value\": \"<адрес отправителя>\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"forward\",\n      \"value\": \"<адрес назначения>\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "1c892605-f5d6-4f5c-bfa4-2feccce64055"
+        },
+        {
+          "name": "Удалить правило",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules/{ruleId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "users",
+                "{userId}",
+                "mail",
+                "settings",
+                "rules",
+                "{ruleId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "userId",
+                  "value": "<userId>"
+                },
+                {
+                  "key": "ruleId",
+                  "value": "<ruleId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "c303e751-bf36-476c-9bf2-be446a9224d2"
+        }
+      ]
+    },
+    {
+      "name": "Настройки антиспама",
+      "_postman_id": "61bd67e1-46d2-4e17-81fa-29bb1e51bc76",
+      "item": [
+        {
+          "name": "Список разрешённых IP-адресов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "antispam",
+                "allowlist",
+                "ips"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "fa763903-41b0-4662-9ad9-8e943426585a"
+        },
+        {
+          "name": "Добавить IP в список",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "antispam",
+                "allowlist",
+                "ips"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"77.88.21.249\",\n    \"77.88.54.0/23\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "19c7995b-b67f-45d6-b0a1-82e04517863a"
+        },
+        {
+          "name": "Обновить список разрешённых IP",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "antispam",
+                "allowlist",
+                "ips"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"77.88.21.249\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "f853ada0-5d79-447b-ae55-1ea6f9ac103a"
+        },
+        {
+          "name": "Удалить IP из списка",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "antispam",
+                "allowlist",
+                "ips"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    \"77.88.21.249\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "946eda06-d3fd-46e7-903a-e5410a5bf5ea"
+        }
+      ]
+    },
+    {
+      "name": "Правила доменной политики",
+      "_postman_id": "88991b47-55a2-42a5-b2c3-d7b1d25b7174",
+      "item": [
+        {
+          "name": "Просмотреть список правил",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "domain-policies",
+                "rules"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "34a0f703-4075-4bbf-98f6-138ec9e0881c"
+        },
+        {
+          "name": "Задать список правил",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mail",
+                "domain-policies",
+                "rules"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rules\": [\n    {\n      \"name\": \"<название правила>\",\n      \"enabled\": true,\n      \"action\": \"accept\",\n      \"conditions\": {\n        \"from_emails\": [\n          \"<email>\"\n        ],\n        \"from_domains\": [\n          \"<domain>\"\n        ]\n      }\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "bc2eb519-f911-4245-a8a6-291d665d8563"
+        }
+      ]
+    },
+    {
+      "name": "Общие ящики",
+      "_postman_id": "b7378a9d-2a99-4357-adcd-64e34c0167e2",
+      "item": [
+        {
+          "name": "Список общих ящиков",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared?page=1&perPage=50",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mailboxes",
+                "shared"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": false
+                },
+                {
+                  "key": "perPage",
+                  "value": "50",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "d35990b1-5b14-47a4-b4fa-5c9aad251259"
+        },
+        {
+          "name": "Создать общий ящик",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mailboxes",
+                "shared"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"<адрес ящика>\",\n  \"name\": \"<название>\",\n  \"description\": \"<описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "2c399176-d2db-46c6-a1f8-0e33ec464b6d"
+        },
+        {
+          "name": "Права доступа к ящику",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mailboxes",
+                "shared",
+                "{login}",
+                "inventory"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "login",
+                  "value": "<login>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "279a7c2c-d93d-4687-8818-0e19c9f88ced"
+        },
+        {
+          "name": "Изменить права доступа",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "admin",
+                "v1",
+                "org",
+                "{orgId}",
+                "mailboxes",
+                "shared",
+                "{login}",
+                "inventory"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "login",
+                  "value": "<login>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"uid\": \"<id сотрудника>\",\n      \"roles\": [\n        \"SEND_AS\",\n        \"READ_WRITE\"\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "5d5e6501-4da3-4e11-8a6a-83511825eaa1"
+        }
+      ]
+    },
+    {
+      "name": "Безопасность — 2FA",
+      "_postman_id": "880fd121-2b81-4b4c-a379-17c4ff193169",
+      "item": [
+        {
+          "name": "Настройки обязательной 2FA",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "2fa"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "7260e7d8-43ff-4bdc-abd1-75dde4c1acb7"
+        },
+        {
+          "name": "Включить обязательную 2FA",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "2fa"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "b4c30ff9-f0ad-46a2-bd77-055b8ba74177"
+        },
+        {
+          "name": "Отключить обязательную 2FA",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "2fa"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "d6c30e87-d40a-4fec-89c9-2bb0196d2514"
+        }
+      ]
+    },
+    {
+      "name": "Безопасность — сессии",
+      "_postman_id": "0c982647-97cb-49c4-a74c-f57f27b555af",
+      "item": [
+        {
+          "name": "Настройки сессий пользователей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "sessions"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "c4e335c2-8f9a-47f7-9fe6-be14cfde8058"
+        },
+        {
+          "name": "Изменить настройки сессий",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "sessions"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"default\",\n  \"sessionTimeout\": 86400\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "2a5b6b2b-8bdd-459f-8c56-4a080f23bacc"
+        },
+        {
+          "name": "Завершить сессии пользователей",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "sessions"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "328ad463-b3df-439d-bfdd-e9dfbde34325"
+        }
+      ]
+    },
+    {
+      "name": "Безопасность — пароли",
+      "_postman_id": "1c8fd817-4236-4e74-9b8a-4e2a7c95b262",
+      "item": [
+        {
+          "name": "Параметры паролей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "passwords"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "9162fb3f-3b25-4740-849e-d81996869b1f"
+        },
+        {
+          "name": "Изменить параметры паролей",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "domain",
+                "passwords"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"minLength\": 8,\n  \"requireUpperCase\": true,\n  \"requireDigit\": true,\n  \"requireSpecialChar\": false,\n  \"expirationDays\": 90\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "31571ec8-8538-4c3c-82e4-1ed72e6ae49d"
+        }
+      ]
+    },
+    {
+      "name": "Сервисные приложения",
+      "_postman_id": "01748064-65d6-45e6-9aba-28206302c96b",
+      "item": [
+        {
+          "name": "Список сервисных приложений",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/service-applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "service-applications"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "ba1ac9bd-f2d5-4d07-9b58-738dde781c31"
+        },
+        {
+          "name": "Создать сервисное приложение",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/service-applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "service-applications"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"<название приложения>\",\n  \"description\": \"<описание>\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "_postman_id": "bf706737-8238-452c-9b9e-c9e69184f05e"
+        },
+        {
+          "name": "Удалить сервисное приложение",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://api360.yandex.net/security/v1/org/{orgId}/service-applications/{applicationId}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "security",
+                "v1",
+                "org",
+                "{orgId}",
+                "service-applications",
+                "{applicationId}"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                },
+                {
+                  "key": "applicationId",
+                  "value": "<applicationId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "57266fb7-19e9-450e-97f7-ea877c526e5e"
+        }
+      ]
+    },
+    {
+      "name": "Аудит-лог",
+      "_postman_id": "33a9c59b-e43d-4780-a5eb-f8119a247e16",
+      "item": [
+        {
+          "name": "Получить события аудит-лога",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "OAuth {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "https://cloud-api.yandex.net/v1/auditlog/organizations/{orgId}/events?ended_at=2026-01-31T23:59:59+00:00&started_at=2026-01-01T00:00:00+00:00&count=100",
+              "host": [
+                "https://cloud-api.yandex.net"
+              ],
+              "path": [
+                "v1",
+                "auditlog",
+                "organizations",
+                "{orgId}",
+                "events"
+              ],
+              "query": [
+                {
+                  "key": "ended_at",
+                  "value": "2026-01-31T23:59:59+00:00",
+                  "disabled": false
+                },
+                {
+                  "key": "started_at",
+                  "value": "2026-01-01T00:00:00+00:00",
+                  "disabled": false
+                },
+                {
+                  "key": "count",
+                  "value": "100",
+                  "disabled": false
+                },
+                {
+                  "key": "types",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "iteration_key",
+                  "value": "",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "orgId",
+                  "value": "<orgId>"
+                }
+              ]
+            },
+            "description": "Документация: https://yandex.ru/dev/api360/doc/ru/"
+          },
+          "response": [],
+          "_postman_id": "a7919f94-8cee-4de0-9aa5-bbbe2c913b81"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  }
+}

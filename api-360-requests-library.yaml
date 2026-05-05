@@ -1,0 +1,1698 @@
+type: collection.insomnia.rest/5.0
+schema_version: '5.1'
+name: Yandex 360 API
+meta:
+  id: wrk_625d5c570dbb4b2f8c838a7f0eb39847
+  created: 1777971010032
+  modified: 1777971010032
+  description: "Коллекция по документации:\nhttps://yandex.ru/dev/api360/doc/ru/\n\nХосты:\n  Directory/Admin/Security API:\
+    \ https://api360.yandex.net\n  Аудит-лог:                    https://cloud-api.yandex.net\n\nПеременные окружения:\n \
+    \ token  — OAuth-токен (Authorization: OAuth {{token}})\n  orgId  — ID организации (числовой)"
+collection:
+- name: Организации
+  meta:
+    id: fld_8d8b93f18da947a6b2d00c09276fd815
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -100
+  children:
+  - url: https://api360.yandex.net/directory/v1/org
+    name: Список организаций пользователя
+    meta:
+      id: req_71f3103c27fc4b6091c53864586b9077
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org'
+      sortKey: -50
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '10'
+      disabled: false
+- name: Сотрудники
+  meta:
+    id: fld_adc424a8d4a94d11b9f985765432f205
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -200
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users
+    name: Список сотрудников
+    meta:
+      id: req_928294c246414c6abd585061962c44f1
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/users'
+      sortKey: -100
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users
+    name: Добавить сотрудника
+    meta:
+      id: req_c972685c341648a1975f7b7763e457da
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/users'
+      sortKey: -150
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"nickname\": \"<логин>\",\n  \"departmentId\": 1,\n  \"name\": {\n    \"first\": \"<имя>\",\n    \"last\"\
+        : \"<фамилия>\",\n    \"middle\": \"<отчество>\"\n  },\n  \"password\": \"<пароль>\",\n  \"passwordChangeRequired\"\
+        : true,\n  \"position\": \"<должность>\",\n  \"gender\": \"male\",\n  \"birthday\": \"1990-01-01\",\n  \"contacts\"\
+        : [\n    {\n      \"type\": \"email\",\n      \"value\": \"<email>\"\n    }\n  ]\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}
+    name: Просмотреть сотрудника
+    meta:
+      id: req_12c75c11238041949e7ad2368293e753
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}'
+      sortKey: -200
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}
+    name: Изменить сотрудника
+    meta:
+      id: req_b4aaa78c465243c291678e7194a92f58
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PATCH https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}'
+      sortKey: -250
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": {\n    \"first\": \"<новое имя>\",\n    \"last\": \"<новая фамилия>\"\n  },\n  \"position\": \"\
+        <новая должность>\",\n  \"departmentId\": 1,\n  \"isEnabled\": true\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/contacts
+    name: Удалить контакты сотрудника
+    meta:
+      id: req_15532d83b8a04985b30be1c4451f61a9
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/contacts'
+      sortKey: -300
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/2fa
+    name: Сбросить 2FA сотрудника
+    meta:
+      id: req_8553758b4d574ec99e2496826b4c8228
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/users/{userId}/2fa'
+      sortKey: -350
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Подразделения
+  meta:
+    id: fld_5af78785d091472cac4f32f4b1b631c2
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -300
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/departments
+    name: Список подразделений
+    meta:
+      id: req_e3e659c8b8e7423fbbe3fe769a187501
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/departments'
+      sortKey: -400
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+    - name: parentId
+      value: ''
+      disabled: true
+    - name: orderBy
+      value: id
+      disabled: false
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/departments
+    name: Создать подразделение
+    meta:
+      id: req_b688e060b81946e997850fb0eeb1d56e
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/departments'
+      sortKey: -450
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название подразделения>\",\n  \"parentId\": 1,\n  \"label\": \"<почтовое имя рассылки>\",\n\
+        \  \"description\": \"<описание>\",\n  \"externalId\": \"<внешний id>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}
+    name: Просмотреть подразделение
+    meta:
+      id: req_3be6675015a143189d3948199c28a99a
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}'
+      sortKey: -500
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}
+    name: Изменить подразделение
+    meta:
+      id: req_94763cd359eb4146b6999f3da0b75427
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PATCH https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}'
+      sortKey: -550
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<новое название>\",\n  \"description\": \"<новое описание>\",\n  \"parentId\": 1\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}
+    name: Удалить подразделение
+    meta:
+      id: req_e985108e857b4731a623928eb93de9c2
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/departments/{departmentId}'
+      sortKey: -600
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Группы
+  meta:
+    id: fld_1517826d51824b919b27304d2af4be49
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -400
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups
+    name: Список групп
+    meta:
+      id: req_8e2281b212cc40c4a9092cb2036234ff
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/groups'
+      sortKey: -650
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups
+    name: Создать группу
+    meta:
+      id: req_ffcfff4e31854d3ead8be221275986a0
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/groups'
+      sortKey: -700
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название группы>\",\n  \"label\": \"<почтовое имя рассылки>\",\n  \"description\": \"<описание>\"\
+        ,\n  \"members\": [\n    {\n      \"type\": \"user\",\n      \"id\": \"<id сотрудника>\"\n    }\n  ]\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}
+    name: Просмотреть группу
+    meta:
+      id: req_8a00d9dbd26a4eac8e97bd43376f2c0f
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}'
+      sortKey: -750
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}
+    name: Изменить группу
+    meta:
+      id: req_60e9fc4044f9492287eea4f80012796f
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PATCH https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}'
+      sortKey: -800
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<новое название>\",\n  \"description\": \"<новое описание>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}
+    name: Удалить группу
+    meta:
+      id: req_04af585c97d646a6a6f95e55ab8ae4ab
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}'
+      sortKey: -850
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members
+    name: Список участников группы
+    meta:
+      id: req_a8c6c2a075fa453eba4df6b5df1ac4cc
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members'
+      sortKey: -900
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members
+    name: Добавить участника в группу
+    meta:
+      id: req_7cb737f277744e8090bc9896a4cc8d25
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members'
+      sortKey: -950
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"type\": \"user\",\n  \"id\": \"<id сотрудника>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members/{memberId}
+    name: Удалить участника из группы
+    meta:
+      id: req_e6dcab69fa6042d3b573ff459470efb6
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/groups/{groupId}/members/{memberId}'
+      sortKey: -1000
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Домены
+  meta:
+    id: fld_894b2414582a4eb08e225fcb200a10f7
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -500
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains
+    name: Список доменов организации
+    meta:
+      id: req_ae01f87c9961472da84bd63b23394641
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/domains'
+      sortKey: -1050
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains
+    name: Добавить домен
+    meta:
+      id: req_31c0cc033ce8478e9cfbdc3b19b06c92
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/domains'
+      sortKey: -1100
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<имя домена, например example.com>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}
+    name: Удалить домен
+    meta:
+      id: req_b4ed98fcb1cc404fb6a91ea7cd0aa491
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}'
+      sortKey: -1150
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/status
+    name: Статус подключения домена
+    meta:
+      id: req_dfc76b5c293d4874bc7c593eceb8a33c
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/status'
+      sortKey: -1200
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/enable
+    name: Включить DKIM-подпись
+    meta:
+      id: req_b70c69f3effb4fbfb2bf7f0e4f53211c
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/enable'
+      sortKey: -1250
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/disable
+    name: Отключить DKIM-подпись
+    meta:
+      id: req_552982c7673249ffb0f681b8dfaca115
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dkim/disable'
+      sortKey: -1300
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: DNS-записи
+  meta:
+    id: fld_50419a75739e4afe97a2204f35f0a8e2
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -600
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns
+    name: Список DNS-записей домена
+    meta:
+      id: req_b5601787403a458a92a6c671b5610e4b
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns'
+      sortKey: -1350
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns
+    name: Добавить DNS-запись
+    meta:
+      id: req_18f4b40fc06e45989fe70a060b2f2892
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns'
+      sortKey: -1400
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"type\": \"MX\",\n  \"name\": \"@\",\n  \"address\": \"<адрес>\",\n  \"ttl\": 300,\n  \"priority\": 10\n\
+        }"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}
+    name: Изменить DNS-запись
+    meta:
+      id: req_7597902ba717458880e38893050d7d66
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}'
+      sortKey: -1450
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"ttl\": 600,\n  \"address\": \"<новый адрес>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}
+    name: Удалить DNS-запись
+    meta:
+      id: req_b0de9fe5134d4a77a6cd5cc2194bcb4b
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/domains/{domain}/dns/{recordId}'
+      sortKey: -1500
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Внешние контакты
+  meta:
+    id: fld_07432d4a22334e53882e7ebd9adc48ee
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -700
+  children:
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/contacts
+    name: Список внешних контактов
+    meta:
+      id: req_51585ba6e48b4559a5d979cbf77b8ac6
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/contacts'
+      sortKey: -1550
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/contacts
+    name: Создать внешний контакт
+    meta:
+      id: req_30720c1adeb046219fdae2886c8defa1
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/directory/v1/org/{orgId}/contacts'
+      sortKey: -1600
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": {\n    \"first\": \"<имя>\",\n    \"last\": \"<фамилия>\"\n  },\n  \"email\": \"<email>\",\n \
+        \ \"description\": \"<описание>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}
+    name: Просмотреть внешний контакт
+    meta:
+      id: req_a294e3b1a04e4ab3a9bf96525c216af3
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}'
+      sortKey: -1650
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}
+    name: Изменить внешний контакт
+    meta:
+      id: req_ce50d152b8a34a1da38fcf845914e6ab
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PATCH https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}'
+      sortKey: -1700
+    method: PATCH
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": {\n    \"first\": \"<новое имя>\"\n  },\n  \"description\": \"<новое описание>\"\n}"
+  - url: https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}
+    name: Удалить внешний контакт
+    meta:
+      id: req_5577bd4d0ab04d4699bbc3484278c096
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/directory/v1/org/{orgId}/contacts/{contactId}'
+      sortKey: -1750
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Настройки почты сотрудника
+  meta:
+    id: fld_2776e7f32ed24242bc66f7cb64cb173e
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -800
+  children:
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules
+    name: Список правил обработки почты
+    meta:
+      id: req_92aea501de44418f82235540caecfd84
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules'
+      sortKey: -1800
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules
+    name: Создать правило (автоответ/пересылка)
+    meta:
+      id: req_31c3e908d23143d3a307f73ed323109f
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules'
+      sortKey: -1850
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название правила>\",\n  \"enabled\": true,\n  \"conditions\": [\n    {\n      \"field\": \"\
+        from\",\n      \"value\": \"<адрес отправителя>\"\n    }\n  ],\n  \"actions\": [\n    {\n      \"type\": \"forward\"\
+        ,\n      \"value\": \"<адрес назначения>\"\n    }\n  ]\n}"
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules/{ruleId}
+    name: Удалить правило
+    meta:
+      id: req_338d08e2c52545c280b13384020a19a0
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/admin/v1/org/{orgId}/users/{userId}/mail/settings/rules/{ruleId}'
+      sortKey: -1900
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Настройки антиспама
+  meta:
+    id: fld_fe9eca82707f41c687aad033bd78146b
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -900
+  children:
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips
+    name: Список разрешённых IP-адресов
+    meta:
+      id: req_70fa7438987442ce9e1300ca9e41e853
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips'
+      sortKey: -1950
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips
+    name: Добавить IP-адрес в список
+    meta:
+      id: req_18058b10ab17412e9697afad328241bd
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips'
+      sortKey: -2000
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"items\": [\n    \"77.88.21.249\",\n    \"77.88.54.0/23\"\n  ]\n}"
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips
+    name: Изменить список разрешённых IP
+    meta:
+      id: req_a7a868c2cd88462a95147dd1e1955136
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PUT https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips'
+      sortKey: -2050
+    method: PUT
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"items\": [\n    \"77.88.21.249\"\n  ]\n}"
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips
+    name: Удалить IP-адрес из списка
+    meta:
+      id: req_3d43548902604cf38e4b0bede5f9b403
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/admin/v1/org/{orgId}/mail/antispam/allowlist/ips'
+      sortKey: -2100
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"items\": [\n    \"77.88.21.249\"\n  ]\n}"
+- name: Правила доменной политики
+  meta:
+    id: fld_bc86133684074f0da078517d0e6504b8
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1000
+  children:
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules
+    name: Просмотреть список правил
+    meta:
+      id: req_48facaf70ff04859a2b08e0b696089de
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules'
+      sortKey: -2150
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules
+    name: Задать список правил
+    meta:
+      id: req_1bfb7c01da8c427d97737784730249a5
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PUT https://api360.yandex.net/admin/v1/org/{orgId}/mail/domain-policies/rules'
+      sortKey: -2200
+    method: PUT
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"rules\": [\n    {\n      \"name\": \"<название правила>\",\n      \"enabled\": true,\n      \"action\"\
+        : \"accept\",\n      \"conditions\": {\n        \"from_emails\": [\n          \"<email>\"\n        ],\n        \"\
+        from_domains\": [\n          \"<domain>\"\n        ]\n      }\n    }\n  ]\n}"
+- name: Общие ящики
+  meta:
+    id: fld_ea824f478ba544808928e5389881238e
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1100
+  children:
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared
+    name: Список общих ящиков
+    meta:
+      id: req_fb133fadbe7140fd8a1515b6479ac45f
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared'
+      sortKey: -2250
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: page
+      value: '1'
+      disabled: false
+    - name: perPage
+      value: '50'
+      disabled: false
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared
+    name: Создать общий ящик
+    meta:
+      id: req_266482b1b6614aeba4d7771021fe8daf
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared'
+      sortKey: -2300
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"email\": \"<адрес ящика>\",\n  \"name\": \"<название ящика>\",\n  \"description\": \"<описание>\"\n}"
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory
+    name: Права доступа к ящику
+    meta:
+      id: req_615c9bc3229b43a89ebad2c08962fbb3
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory'
+      sortKey: -2350
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory
+    name: Изменить права доступа
+    meta:
+      id: req_a397392049c04ccab90d29c47aeb7a42
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: PUT https://api360.yandex.net/admin/v1/org/{orgId}/mailboxes/shared/{login}/inventory'
+      sortKey: -2400
+    method: PUT
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"items\": [\n    {\n      \"uid\": \"<id сотрудника>\",\n      \"roles\": [\n        \"SEND_AS\",\n   \
+        \     \"READ_WRITE\"\n      ]\n    }\n  ]\n}"
+- name: Безопасность — 2FA
+  meta:
+    id: fld_8bb7679918b94d8e9ed25f866a020a65
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1200
+  children:
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa
+    name: Настройки обязательной 2FA
+    meta:
+      id: req_a8f2df9e4e184c6995f7c94fa43f1f4e
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa'
+      sortKey: -2450
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa
+    name: Включить обязательную 2FA
+    meta:
+      id: req_282c2b3503774d238d1958f264993dc5
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa'
+      sortKey: -2500
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa
+    name: Отключить обязательную 2FA
+    meta:
+      id: req_edaae8504fb1426ea5cfa32dd18cf5d7
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/security/v1/org/{orgId}/domain/2fa'
+      sortKey: -2550
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Безопасность — сессии
+  meta:
+    id: fld_18a8a0e6f813406fb866247f770e1a73
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1300
+  children:
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions
+    name: Настройки сессий пользователей
+    meta:
+      id: req_d9bb9e50189949b3a759a7120392cc2d
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions'
+      sortKey: -2600
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions
+    name: Изменить настройки сессий
+    meta:
+      id: req_70912f2fd6564070b031a3b0319a2487
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions'
+      sortKey: -2650
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"type\": \"default\",\n  \"sessionTimeout\": 86400\n}"
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions
+    name: Завершить сессии пользователей
+    meta:
+      id: req_d44696c93bc744f59ac507f48e75f5dd
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/security/v1/org/{orgId}/domain/sessions'
+      sortKey: -2700
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Безопасность — пароли
+  meta:
+    id: fld_ddb1625ada724ecc98209679ae3133e0
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1400
+  children:
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords
+    name: Параметры паролей
+    meta:
+      id: req_a129549180964ceea3122f7a9896a092
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords'
+      sortKey: -2750
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords
+    name: Изменить параметры паролей
+    meta:
+      id: req_bb9dd10cd0f2451f8dbae11e39eaf403
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/security/v1/org/{orgId}/domain/passwords'
+      sortKey: -2800
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"minLength\": 8,\n  \"requireUpperCase\": true,\n  \"requireDigit\": true,\n  \"requireSpecialChar\": false,\n\
+        \  \"expirationDays\": 90\n}"
+- name: Сервисные приложения
+  meta:
+    id: fld_4456f83bf79949ecbe3c8ad49380af1d
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1500
+  children:
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/service-applications
+    name: Список сервисных приложений
+    meta:
+      id: req_e6f97c4c52334678b5fac521c28e1f67
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://api360.yandex.net/security/v1/org/{orgId}/service-applications'
+      sortKey: -2850
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/service-applications
+    name: Создать сервисное приложение
+    meta:
+      id: req_71782b2ae1b746c885e0aa9a766820bc
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: POST https://api360.yandex.net/security/v1/org/{orgId}/service-applications'
+      sortKey: -2900
+    method: POST
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    - name: Content-Type
+      value: application/json
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    body:
+      mimeType: application/json
+      text: "{\n  \"name\": \"<название приложения>\",\n  \"description\": \"<описание>\"\n}"
+  - url: https://api360.yandex.net/security/v1/org/{orgId}/service-applications/{applicationId}
+    name: Удалить сервисное приложение
+    meta:
+      id: req_acff1cd6cb884c30bc7c5b468c8ab451
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: DELETE https://api360.yandex.net/security/v1/org/{orgId}/service-applications/{applicationId}'
+      sortKey: -2950
+    method: DELETE
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+- name: Аудит-лог
+  meta:
+    id: fld_1155cc50576048f892386cdc49d65119
+    created: 1777971010032
+    modified: 1777971010032
+    sortKey: -1600
+  children:
+  - url: https://cloud-api.yandex.net/v1/auditlog/organizations/{orgId}/events
+    name: Получить события аудит-лога
+    meta:
+      id: req_e8580ddcfe7140ee82c3805db5f3537d
+      created: 1777971010032
+      modified: 1777971010032
+      isPrivate: false
+      description: 'Документация: https://yandex.ru/dev/api360/doc/ru/
+
+        Метод: GET https://cloud-api.yandex.net/v1/auditlog/organizations/{orgId}/events'
+      sortKey: -3000
+    method: GET
+    headers:
+    - name: Authorization
+      value: OAuth {{token}}
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+    parameters:
+    - name: ended_at
+      value: '2026-01-31T23:59:59+00:00'
+      disabled: false
+    - name: started_at
+      value: '2026-01-01T00:00:00+00:00'
+      disabled: false
+    - name: count
+      value: '100'
+      disabled: false
+    - name: types
+      value: ''
+      disabled: true
+    - name: iteration_key
+      value: ''
+      disabled: true
